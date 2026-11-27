@@ -181,7 +181,7 @@ func _process(delta: float) -> void:
    retained.append(ResourceLoader.load_threaded_get(path))
    pending.remove_at(index)
  progress.value = 100.0 * float(total - pending.size()) / maxf(1, total)
- var session: Variant = get_tree().get_meta("online_session", null)
+ var session: Variant = get_tree().get_meta("online_session") if get_tree().has_meta("online_session") else null
  if is_instance_valid(session) and session.closed:
   fail("Соединение потеряно. Вернитесь к костру.")
   return
@@ -215,7 +215,7 @@ func cancel_loading() -> void:
  if transitioning:
   return
  cancel_requested = true
- var session: Variant = get_tree().get_meta("online_session", null)
+ var session: Variant = get_tree().get_meta("online_session") if get_tree().has_meta("online_session") else null
  if is_instance_valid(session):
   get_tree().remove_meta("online_session")
   session.close_session()

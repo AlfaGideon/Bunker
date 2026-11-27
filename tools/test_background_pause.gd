@@ -21,9 +21,12 @@ func run_test() -> void:
 	root.add_child(room)
 	room.set_physics_process(false)
 	room.begin_game()
+	# The briefing opens the menu, and the menu already pauses the clocks.
+	room.menu.visible = false
 	room.phase = "discussion"
 	room.discussion_remaining = 60.0
-	room.audio.enqueue_speech("Проверка очереди озвучки.", "radio")
+	# Queue narration directly: the headless engine has no TTS voice to use.
+	room.audio.speech_queue.append({"text": "Проверка очереди озвучки.", "kind": "radio"})
 	room._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	check(room.backgrounded, "Focus loss marks the app as backgrounded")
 	room._physics_process(10.0)

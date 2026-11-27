@@ -140,7 +140,9 @@ func _ready() -> void:
 		# A 60-second speech plus reading time is longer than the default
 		# screen timeout, and a sleeping screen also swallows touch input.
 		DisplayServer.screen_set_keep_on(true)
-	online_session = get_tree().get_meta("online_session", null)
+	# get_meta(key, null) is the same call as get_meta(key) and logs an error
+	# when the lobby left no session; every game start printed it in logcat.
+	online_session = get_tree().get_meta("online_session") if get_tree().has_meta("online_session") else null
 	online_active = is_instance_valid(online_session) and not online_session.state.players.is_empty()
 	if online_active:
 		scenario = online_session.state.scenario.duplicate(true)
@@ -371,7 +373,7 @@ func _exit_tree() -> void:
 	if OS.has_feature("android"):
 		DisplayServer.screen_set_keep_on(false)
 	if online_active and is_instance_valid(online_session):
-		if get_tree().get_meta("online_session", null) == online_session:
+		if get_tree().has_meta("online_session") and get_tree().get_meta("online_session") == online_session:
 			get_tree().remove_meta("online_session")
 		online_session.close_session()
 

@@ -100,7 +100,7 @@ func run() -> void:
  check(welcome.page == "options", "Game settings reachable without a game")
  welcome.settings()
  check(welcome.page == "settings", "Settings reachable without a game")
- var sliders := welcome.column.find_children("*", "HSlider", true, false)
+ var sliders: Array = welcome.column.find_children("*", "HSlider", true, false)
  check(not sliders.is_empty(), "Settings expose a volume slider")
  if not sliders.is_empty():
   var previous_volume: float = welcome.profile.volume
