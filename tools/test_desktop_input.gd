@@ -52,7 +52,7 @@ func run() -> void:
 	room._tick_first_person(0.1)
 	Input.action_release("move_up")
 	Input.action_release("move_right")
-	var diagonal_step := room.actors[0].position.distance_to(diagonal_start)
+	var diagonal_step: float = room.actors[0].position.distance_to(diagonal_start)
 	check(diagonal_step <= 0.1 * 1.6 * 1.001, "Diagonal walking is not faster than one direction")
 
 	# Looking around with the right stick and Q/E.
