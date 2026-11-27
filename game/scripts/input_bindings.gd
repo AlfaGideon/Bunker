@@ -30,8 +30,8 @@ static func ensure() -> void:
 			InputMap.add_action(action, float(definition["deadzone"]))
 		var existing: Array = InputMap.action_get_events(action)
 		for event in definition["events"]:
-			# Compare the bindings ourselves: ``action_add_event`` treats a
-			# second, equal event as an error, and startup may pass twice.
+			# Compare the bindings ourselves, so a second startup pass does
+			# not depend on how ``action_add_event`` compares equal events.
 			if not _has_event(existing, event):
 				InputMap.action_add_event(action, event)
 				existing.append(event)
