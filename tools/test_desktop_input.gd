@@ -95,6 +95,22 @@ func run() -> void:
 	room._unhandled_input(key(KEY_ESCAPE))
 	check(not room.menu.visible, "Escape closes the party menu again")
 
+	# Card shortcuts are actions too: arrows leaf, Space flips, Escape closes.
+	room.open_character_card(0)
+	for frame in 3:
+		await process_frame
+	var card = room.character_card
+	check(is_instance_valid(card) and card.visible, "Card opens for the keyboard test")
+	var card_index: int = card.index
+	room._unhandled_input(key(KEY_RIGHT))
+	check(card.index != card_index, "Right arrow leaves to the next survivor")
+	room._unhandled_input(key(KEY_LEFT))
+	check(card.index == card_index, "Left arrow returns to the previous survivor")
+	room._unhandled_input(key(KEY_SPACE))
+	check(card.flipping or card.showing_back, "Space flips the card")
+	room._unhandled_input(key(KEY_ESCAPE))
+	check(not card.visible, "Escape closes the card instead of opening the menu")
+
 	# A second press of V returns to the first-person view.
 	room._unhandled_input(key(KEY_V))
 	check(room.first_person and room.camera == room.first_camera, "V returns to the first-person view")
