@@ -1,6 +1,10 @@
 class_name BunkerContent
 extends RefCounted
 
+## Profession plus biology, skill, baggage, health, fact and character. The
+## menu reads this constant so the printed rules cannot drift from the data.
+const CARDS_PER_PLAYER := 7
+
 
 static func create_players(count: int, nickname: String, appearance: String = "male", custom: Dictionary = {}) -> Array:
 	var content: Dictionary = preload("res://game/scripts/parameter_library.gd").merged(custom)
@@ -32,6 +36,11 @@ static func random_hidden_card(player: Dictionary, rng: RandomNumberGenerator = 
 	if hidden.is_empty():
 		return {}
 	return hidden.pick_random() if rng == null else hidden[rng.randi_range(0, hidden.size() - 1)]
+
+
+## Number of professions in the shipped pool plus the player's own additions.
+static func profession_count(custom: Dictionary = {}) -> int:
+	return preload("res://game/scripts/parameter_library.gd").merged(custom)["professions"].size()
 
 
 static func scenarios() -> Array:

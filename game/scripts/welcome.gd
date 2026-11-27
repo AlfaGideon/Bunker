@@ -71,6 +71,7 @@ func box(at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
 func _ready() -> void:
  if OS.has_feature("android"):
   DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+  DisplayServer.screen_set_keep_on(true)
  draft_name = profile.nickname
  if OS.has_feature("android") and Engine.has_singleton("JavaClassWrapper"):
   invite_bridge = Engine.get_singleton("JavaClassWrapper").wrap("org.bunker.prototype.LobbyInvite")
@@ -854,7 +855,9 @@ func game_options() -> void:
   count.add_item(str(number), number)
  count.select([6, 8, 10].find(profile.player_count))
  count.custom_minimum_size.y = 48
- count.item_selected.connect(func(_index): profile.player_count = count.get_selected_id())
+ count.item_selected.connect(func(_index):
+  profile.player_count = count.get_selected_id()
+  _save_settings())
  add_control(count)
  label("Катастрофа")
  var picker := Choice.new()
@@ -865,7 +868,9 @@ func game_options() -> void:
   if scenarios[index]["id"] == profile.scenario_choice:
    picker.select(index + 1)
  picker.custom_minimum_size.y = 48
- picker.item_selected.connect(func(index): profile.scenario_choice = "random" if index == 0 else scenarios[index - 1]["id"])
+ picker.item_selected.connect(func(index):
+  profile.scenario_choice = "random" if index == 0 else scenarios[index - 1]["id"]
+  _save_settings())
  add_control(picker)
  label("Внешние комнаты, коридоры и карты генерируются только при старте партии.")
  button("Назад", home)
@@ -883,21 +888,27 @@ func settings() -> void:
  volume.custom_minimum_size.y = 48
  volume.value_changed.connect(func(value):
   profile.volume = value
-  _apply_audio_settings())
+  _apply_audio_settings()
+  _save_settings())
  add_control(volume)
  var narration := CheckButton.new()
  narration.text = "Озвучивать катастрофу и радио"
  Cards.button(narration)
  narration.button_pressed = profile.narration
- narration.toggled.connect(func(value): profile.narration = value)
+ narration.toggled.connect(func(value):
+  profile.narration = value
+  _save_settings())
  add_control(narration)
  var reduced := CheckButton.new()
  reduced.text = "Уменьшить эффекты, ветер и искры"
  Cards.button(reduced)
  reduced.button_pressed = profile.reduced_motion
- reduced.toggled.connect(func(value): profile.reduced_motion = value)
+ reduced.toggled.connect(func(value):
+  profile.reduced_motion = value
+  _save_settings())
  add_control(reduced)
  label("Русскому TTS нужен установленный системный голос Android.", 16)
+ label("Настройки сохраняются сразу и переживают перезапуск приложения.", 15)
  button("Назад", home)
 
 func instructions() -> void:
@@ -907,9 +918,41 @@ func instructions() -> void:
  label("Настройте имя и внешность у костра. Изменения видны сразу. Сохраните профиль или нажмите «Начать».\nВ бункере: касание — идти, свайп — камера, два пальца — масштаб. Профессия публична, выступления по минуте, рабочие помещения требуют подходящую профессию.\nДругие участники — локальные тестовые фикстуры, не онлайн-игроки. Профиль сохраняется, партия между перезапусками — нет.")
  button("Назад", home)
 
+## Writes the profile to user:// and warns in place when the disk is full.
+func _save_settings() -> bool:
+ var result := profile.save()
+ if result != OK:
+  push_error("Не удалось сохранить профиль: " + str(result))
+  if is_instance_valid(error_label):
+   error_label.text = "Не удалось сохранить настройки. Проверьте свободное место."
+ return result == OK
+
+
 func _notification(what: int) -> void:
- if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+ if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(radio_music) and radio_music.playing:
+  # Pause, not stop: the record keeps its position for the return.
+  radio_music.stream_paused = true
+ if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(radio_music) and radio_music.stream_paused:
+  radio_music.stream_paused = false
+ if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+  return
+ # The camp is the last screen: "back" must offer a way out instead of
+ # silently doing nothing, which is what it did before.
+ if page == "home":
+  _confirm_exit()
+ else:
   home()
+
+
+func _confirm_exit() -> void:
+ var dialog := AcceptDialog.new()
+ dialog.title = "ЗАВЕРШИТЬ ИГРУ"
+ dialog.dialog_text = "Выйти из «Последнего шлюза»? Профиль и настройки сохранены."
+ dialog.ok_button_text = "Выйти"
+ dialog.add_cancel_button("Остаться")
+ dialog.confirmed.connect(func(): get_tree().quit())
+ add_child(dialog)
+ dialog.popup_centered()
 
 func open_library() -> void:
  if not column is Deck:

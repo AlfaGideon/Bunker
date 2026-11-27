@@ -73,6 +73,8 @@ func run_test() -> void:
 			room._advance()
 			check(room.phase == "reveal", "Next round")
 	check(room.phase == "end" and room.active.size() == room.capacity, "Party finishes at capacity")
+	check(room.finish_shown and is_instance_valid(room.finish_dialog), "Survivors get an ending screen")
+	check(room.finish_dialog.dialog_text.contains("остаются"), "Ending screen names the survivors")
 	check(room.round_number == expected_rounds, "Configured number of rounds")
 	print("Game flow failures: ", failures)
 	room.queue_free()

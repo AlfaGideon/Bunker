@@ -61,6 +61,7 @@ jobs:
           bash tools/check_godot.sh --headless --path . --script tools/test_table_card.gd
           python3 tools/test_release_config.py
           python3 tools/test_export_presets.py
+          python3 tools/test_audio_assets.py
       - name: Prepare Android TTS service visibility
         run: python3 tools/prepare_android_build.py
       - name: Export debug APK

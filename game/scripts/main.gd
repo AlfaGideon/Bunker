@@ -123,6 +123,11 @@ var online_last_phase := ""
 var online_radio_initialized := false
 var online_radio_message_id := 0
 var online_station_event_id := 0
+## Set while the app is in the background: gameplay clocks must not run and
+## the bunker must stay silent until the player comes back.
+var backgrounded := false
+var finish_dialog: AcceptDialog
+var finish_shown := false
 
 
 func _ready() -> void:
@@ -132,6 +137,9 @@ func _ready() -> void:
 	camera_gestures.setup(self)
 	if OS.has_feature("android"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		# A 60-second speech plus reading time is longer than the default
+		# screen timeout, and a sleeping screen also swallows touch input.
+		DisplayServer.screen_set_keep_on(true)
 	online_session = get_tree().get_meta("online_session", null)
 	online_active = is_instance_valid(online_session) and not online_session.state.players.is_empty()
 	if online_active:
@@ -360,6 +368,8 @@ func _online_error(code: String) -> void:
 
 
 func _exit_tree() -> void:
+	if OS.has_feature("android"):
+		DisplayServer.screen_set_keep_on(false)
 	if online_active and is_instance_valid(online_session):
 		if get_tree().get_meta("online_session", null) == online_session:
 			get_tree().remove_meta("online_session")
@@ -700,6 +710,8 @@ func reveal_parameter(id: String) -> bool:
 	for card in players[0]["cards"]:
 		if card["id"] == id and not card["revealed"]:
 			# Deliberately do not call speech.start/pass_turn or modify remaining.
+			if is_instance_valid(audio):
+				audio.blip("unlock")
 			_reveal_card(0, card)
 			speech.revealed = true
 			actors[0].get_child(0).gesture = 1.5
@@ -781,12 +793,15 @@ func _advance() -> void:
 				supplies.charge_round(round_number, players, active, scenario["weather"])
 				stamina = maxi(0, stamina - (20 if supplies.shortage else 12))
 				phase = "reveal"
+				if is_instance_valid(audio):
+					audio.blip("alert")
 				speech.start(active)
 				_begin_speaker()
 				_update_medical_access()
 				log_label.text = "Новый раунд. Откройте следующую характеристику. " + supplies.last_report
 		"end":
 			log_label.text = "Демонстрация завершена. Можно начать заново."
+			_show_finish()
 	_refresh()
 
 
@@ -804,6 +819,8 @@ func start_vote(candidates: Array = [], second: bool = false) -> void:
 		if voter != 0 and not pool.is_empty():
 			ballots[voter] = pool.pick_random()
 	vote_panel.open_ballot()
+	if is_instance_valid(audio):
+		audio.blip("vote")
 	log_label.text = "Голосование 20 секунд. Тестовые участники голосуют локально."
 	_refresh()
 
@@ -884,6 +901,8 @@ func _eliminate(eliminated: int) -> void:
 		actors[eliminated].get_child(0).position = Vector3.ZERO
 		actors[eliminated].get_child(0).rotation = Vector3.ZERO
 		npc_rests.erase(eliminated)
+	if is_instance_valid(audio):
+		audio.blip("hatch")
 	create_tween().tween_property(exit_hatch, "position:y", -2.0, 0.5)
 	create_tween().tween_property(entrance_hatch, "position:y", -2.2, 0.5)
 	active.erase(eliminated)
@@ -901,6 +920,7 @@ func _eliminate(eliminated: int) -> void:
 		for i in active:
 			survivors.append(players[i]["name"])
 		log_label.text = "В бункере остаются: " + ", ".join(survivors) + ". Остальные покинули убежище."
+		_show_finish()
 	else:
 		phase = "result"
 		log_label.text = players[eliminated]["name"] + " покидает бункер по наружному проходу. Затем нажмите «Следующий этап»."
@@ -1117,7 +1137,7 @@ func _set_route(destination: Vector3) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if actors.is_empty() or menu.visible or survival_panel.visible or (is_instance_valid(vote_panel) and vote_panel.visible) or (is_instance_valid(character_card) and character_card.visible) or (is_instance_valid(radio_panel) and radio_panel.visible):
+	if backgrounded or actors.is_empty() or menu.visible or survival_panel.visible or (is_instance_valid(vote_panel) and vote_panel.visible) or (is_instance_valid(character_card) and character_card.visible) or (is_instance_valid(radio_panel) and radio_panel.visible):
 		if first_person:
 			fp_gestures.reset()
 		return
@@ -1195,18 +1215,50 @@ func _physics_process(delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and camera_gestures != null:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		# Android does not stop the process when the app is hidden: freeze the
+		# clocks, drop half-finished touches and stop talking to an empty room.
+		backgrounded = true
 		camera_gestures.reset()
 		fp_gestures.reset()
-		if is_instance_valid(audio) and is_instance_valid(audio.internet):
-			audio.internet.stop()
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(audio) and radio != null and radio.kind() == "internet":
-		apply_radio_audio()
+		if is_instance_valid(audio):
+			audio.suspend()
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		backgrounded = false
+		if OS.has_feature("android"):
+			DisplayServer.screen_set_keep_on(true)
+		if is_instance_valid(audio):
+			audio.resume()
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(character_card) and character_card.visible:
 		character_card.close()
 		return
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(menu) and not (is_instance_valid(survival_panel) and survival_panel.visible):
 		menu.home()
+
+
+## Survivors used to get a line of log text and a disabled button: the party
+## ended with no screen at all. This dialog is the missing ending.
+func _show_finish() -> void:
+	if finish_shown or not finished or online_active:
+		return
+	if not active.has(0):
+		return
+	finish_shown = true
+	var names: Array[String] = []
+	for id in active:
+		names.append(str(players[id]["name"]))
+	finish_dialog = AcceptDialog.new()
+	finish_dialog.title = "ПАРТИЯ ЗАВЕРШЕНА"
+	finish_dialog.dialog_text = "В бункере остаются: %s.\nРаундов: %d. Завершено партий: %d." % [", ".join(names), round_number, profile.completed_games]
+	finish_dialog.ok_button_text = "Остаться в бункере"
+	finish_dialog.add_button("Новая партия", true, "new_party")
+	finish_dialog.custom_action.connect(func(action: StringName) -> void:
+		if action == &"new_party":
+			get_tree().change_scene_to_file("res://game/loading.tscn"))
+	add_child(finish_dialog)
+	finish_dialog.popup_centered()
+	if is_instance_valid(audio):
+		audio.blip("alert")
 
 
 func _show_survival() -> void:
@@ -1425,6 +1477,7 @@ func _complete_interaction(key: String, operator: int = 0) -> void:
 				meals += capacity + 2
 			elif key == "greenhouse":
 				if supplies.stock["water"] < 3:
+					log_label.text = "Для полива теплицы нужно 3 единицы воды, в запасах %d." % supplies.stock["water"]
 					return
 				supplies.stock["water"] -= 3
 				supplies.stock["food"] += 4

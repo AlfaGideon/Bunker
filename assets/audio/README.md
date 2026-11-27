@@ -23,6 +23,11 @@ network streams are used.
   comes through. It is a synthesiser, not a voice actor, and says no words.
 - `air_loop.wav` — ventilation/wind bed.
 - `click.wav`, `step.wav`, `door.wav` — short UI, footstep and mechanism effects.
+- `alert.wav`, `vote.wav`, `hatch.wav`, `flip.wav`, `unlock.wav` — the 0.53
+  cues: a two-tone chime for a new round, the ballot clack when voting opens,
+  the hydraulic hatch for a departure, the paper flip of the dossier card and
+  the lock opening on a revealed parameter. Each one is peak-normalised to the
+  loudness of the older one-shots instead of a hand-picked gain.
 
 All of these are original project assets dedicated to the public domain under
 CC0-1.0; see [`../licenses/CC0-1.0.txt`](../licenses/CC0-1.0.txt).

@@ -80,11 +80,124 @@ def radio_voice():
     save('radio_voice.wav', smoothed)
 
 
+# --- Gameplay cues --------------------------------------------------------
+# One-shots for states the prototype used to announce with text only: a new
+# round, an open ballot, a heavy hatch, a flipped card and an opened lock.
+# They share their own generator and loudness helper, so the levels of the
+# ambience and music above never shift when a cue changes.
+
+cue_rng = random.Random(90210)
+
+
+def cue(values, target_peak):
+    """Match the loudness of the older one-shots instead of guessing gains."""
+    peak = max(abs(value) for value in values) or 1.0
+    return [value * target_peak / peak for value in values]
+
+
+def alert():
+    """1.2 s two-tone announcement chime: C5 then G5 with a soft fifth."""
+    values = []
+    for i in range(int(RATE * 1.2)):
+        t = i / RATE
+        sample = 0.0
+        for start, frequency in ((0.0, 523.25), (0.34, 783.99)):
+            age = t - start
+            if age < 0.0:
+                continue
+            attack = min(1.0, age / 0.012)
+            env = attack * math.exp(-age * 4.2)
+            sample += env * (math.sin(2 * math.pi * frequency * age)
+                             + 0.28 * math.sin(2 * math.pi * frequency * 1.5 * age)
+                             + 0.12 * math.sin(2 * math.pi * frequency * 2.0 * age))
+        values.append(sample * 0.16 + cue_rng.uniform(-1, 1) * 0.004)
+    save('alert.wav', cue(values, 0.22))
+
+
+def vote():
+    """0.55 s paper ballot: a clipped clack and a low wooden knock."""
+    values = []
+    low = 0.0
+    for i in range(int(RATE * 0.55)):
+        t = i / RATE
+        burst = cue_rng.uniform(-1, 1)
+        low = low * 0.62 + burst * 0.38
+        clack = math.exp(-t * 55.0) * (low * 0.55 + burst * 0.18)
+        knock = math.exp(-t * 22.0) * math.sin(2 * math.pi * 178.0 * t) * 0.30
+        second = 0.0
+        if t >= 0.18:
+            age = t - 0.18
+            second = math.exp(-age * 70.0) * cue_rng.uniform(-1, 1) * 0.22
+        values.append((clack + knock + second) * 0.62)
+    save('vote.wav', cue(values, 0.24))
+
+
+def hatch():
+    """1.4 s hydraulic hatch: a diving drone, scraping metal and a final thud."""
+    values = []
+    low = 0.0
+    for i in range(int(RATE * 1.4)):
+        t = i / RATE
+        sweep = 62.0 - 26.0 * min(1.0, t / 1.1)
+        drone = math.sin(2 * math.pi * sweep * t) * math.exp(-t * 1.6) * 0.42
+        scrape_noise = cue_rng.uniform(-1, 1)
+        low = low * 0.90 + scrape_noise * 0.10
+        gate = 0.45 + 0.55 * abs(math.sin(2 * math.pi * 3.1 * t))
+        scrape = (scrape_noise - low) * gate * math.exp(-t * 2.3) * 0.16
+        thud = 0.0
+        if t >= 0.92:
+            age = t - 0.92
+            thud = math.sin(2 * math.pi * 74.0 * age) * math.exp(-age * 13.0) * 0.55
+            thud += cue_rng.uniform(-1, 1) * math.exp(-age * 40.0) * 0.12
+        values.append(drone + scrape + thud)
+    save('hatch.wav', cue(values, 0.30))
+
+
+def flip():
+    """0.24 s card flip: a short band-limited paper swoosh."""
+    values = []
+    low = 0.0
+    for i in range(int(RATE * 0.24)):
+        t = i / RATE
+        sample = cue_rng.uniform(-1, 1)
+        low = low * 0.86 + sample * 0.14
+        band = sample - low
+        # the card passes the ear once: swell in, fall out
+        env = math.sin(math.pi * min(1.0, t / 0.24)) ** 2
+        values.append(band * env * 0.9 + low * env * 0.5)
+    save('flip.wav', cue(values, 0.18))
+
+
+def unlock():
+    """0.36 s lock opening: the latch ticks, then the bolt drops."""
+    values = []
+    for i in range(int(RATE * 0.36)):
+        t = i / RATE
+        tick = math.sin(2 * math.pi * 1400.0 * t) * math.exp(-t * 90.0) * 0.30
+        tick += cue_rng.uniform(-1, 1) * math.exp(-t * 120.0) * 0.18
+        bolt = 0.0
+        if t >= 0.09:
+            age = t - 0.09
+            bolt = math.sin(2 * math.pi * 210.0 * age) * math.exp(-age * 26.0) * 0.55
+            bolt += cue_rng.uniform(-1, 1) * math.exp(-age * 60.0) * 0.14
+        values.append(tick + bolt)
+    save('unlock.wav', cue(values, 0.24))
+
+
+def render_cues():
+    alert()
+    vote()
+    hatch()
+    flip()
+    unlock()
+
+
 radio_static()
 radio_voice()
+render_cues()
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_music  # noqa: E402
 
 generate_music.render()
-print('Generated original WAV loops, effects and music')
+print('Generated original WAV loops, effects, cues and music')

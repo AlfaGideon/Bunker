@@ -100,6 +100,15 @@ func run() -> void:
  check(welcome.page == "options", "Game settings reachable without a game")
  welcome.settings()
  check(welcome.page == "settings", "Settings reachable without a game")
+ var sliders := welcome.column.find_children("*", "HSlider", true, false)
+ check(not sliders.is_empty(), "Settings expose a volume slider")
+ if not sliders.is_empty():
+  var previous_volume: float = welcome.profile.volume
+  sliders[0].value = 0.35 if not is_equal_approx(previous_volume, 0.35) else 0.45
+  var reloaded := preload("res://game/scripts/local_profile.gd").new()
+  check(is_equal_approx(reloaded.volume, sliders[0].value), "Volume is written to disk immediately")
+  welcome.profile.volume = previous_volume
+  welcome._save_settings()
  welcome.home()
  current_scene = welcome
  welcome.launch()

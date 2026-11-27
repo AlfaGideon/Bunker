@@ -108,7 +108,7 @@ func new_game() -> void:
 	count.select([6, 8, 10].find(profile.player_count))
 	count.custom_minimum_size.y = 48
 	column.add_card(count)
-	text("Половина группы останется. 3–5 раундов исключения, 7 характеристик на персонажа, 40 профессий. Новая раздача при каждом старте.", 18)
+	text("Половина группы останется. 3–5 раундов исключения, %d характеристик на персонажа, %d профессий. Новая раздача при каждом старте." % [Content.CARDS_PER_PLAYER, Content.profession_count(profile.custom_parameters)], 18)
 	text("Катастрофа", 18)
 	var scenario_picker := Choice.new()
 	scenario_picker.add_item("Случайная", 0)

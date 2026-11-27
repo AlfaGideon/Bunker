@@ -457,6 +457,7 @@ func set_side(back_side: bool, animate: bool = true) -> void:
 	if back_side == showing_back:
 		_apply_side()
 		return
+	_play_flip_sound()
 	if not animate or room.profile.reduced_motion or not visible:
 		showing_back = back_side
 		_apply_side()
@@ -471,6 +472,13 @@ func set_side(back_side: bool, animate: bool = true) -> void:
 		_apply_side())
 	flip_tween.tween_property(surface, "scale:x", 1.0, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	flip_tween.tween_callback(func(): flipping = false)
+
+
+## The card is the loudest object in the hand; flipping it stays silent only
+## when the bunker has no audio node (headless tests, early scenes).
+func _play_flip_sound() -> void:
+	if is_instance_valid(room) and is_instance_valid(room.audio):
+		room.audio.blip("flip")
 
 
 func _apply_side() -> void:
