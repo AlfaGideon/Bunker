@@ -26,6 +26,10 @@ jobs:
           include-templates: true
       - name: Import project
         run: bash tools/check_godot.sh --headless --editor --path . --quit
+      - name: Check presets and the local preview server
+        run: |
+          python3 tools/test_export_presets.py
+          python3 tools/test_web_preview.py
       - name: Export the single-threaded browser build
         run: |
           set -euo pipefail

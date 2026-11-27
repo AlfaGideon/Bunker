@@ -1,0 +1,30 @@
+name: Desktop build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: '4.5.1'
+          use-dotnet: false
+          include-templates: true
+      - name: Import project
+        run: bash tools/check_godot.sh --headless --editor --path . --quit
+      - name: Check presets
+        run: python3 tools/test_export_presets.py
+      - name: Export Windows and Linux
+        run: bash tools/export_desktop.sh
+      - name: Upload archives
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-builds
+          path: |
+            builds/bunker-windows.zip
+            builds/bunker-linux.zip
+          if-no-files-found: error

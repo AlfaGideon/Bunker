@@ -49,6 +49,9 @@ jobs:
           bash tools/check_godot.sh --headless --path . --script tools/test_online_session.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_online_scene.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_first_person_gestures.gd
+          bash tools/check_godot.sh --headless --path . --script tools/test_input_bindings.gd
+          bash tools/check_godot.sh --headless --path . --script tools/test_desktop_controls.gd
+          bash tools/check_godot.sh --headless --path . --script tools/test_desktop_input.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_welcome.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_lobby_ui.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_negative_actions.gd
@@ -64,6 +67,7 @@ jobs:
           bash tools/check_godot.sh --headless --path . --script tools/test_internet_radio.gd
           bash tools/check_godot.sh --headless --path . --script tools/test_radio_speech.gd
           python3 tools/test_release_config.py
+          python3 tools/test_export_presets.py
       - name: Smoke test scene
         run: |
           godot --headless --path . --quit-after 120 2>&1 | tee /tmp/scene.log

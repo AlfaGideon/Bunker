@@ -26,6 +26,8 @@ const TableCard = preload("res://game/scripts/table_card.gd")
 const TurnPanel = preload("res://game/scripts/turn_panel.gd")
 const Radio = preload("res://game/scripts/radio_receiver.gd")
 const RadioPanel = preload("res://game/scripts/radio_panel.gd")
+const InputBindings = preload("res://game/scripts/input_bindings.gd")
+const DesktopControls = preload("res://game/scripts/desktop_controls.gd")
 ## Local visual prototype. All dossier data is local; no online privacy is provided.
 
 var speech := Speech.new()
@@ -124,6 +126,9 @@ var online_station_event_id := 0
 
 
 func _ready() -> void:
+	# Keyboard and gamepad actions are registered before the first frame, so
+	# the browser and desktop builds are playable without a touch screen.
+	InputBindings.ensure()
 	camera_gestures.setup(self)
 	if OS.has_feature("android"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -905,16 +910,17 @@ func _eliminate(eliminated: int) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(character_card) and character_card.visible:
-		if event is InputEventKey and event.pressed and not event.echo:
-			match event.keycode:
-				KEY_ESCAPE:
-					character_card.close()
-				KEY_LEFT:
-					character_card.step(-1)
-				KEY_RIGHT:
-					character_card.step(1)
-				KEY_SPACE, KEY_F:
-					character_card.set_side(not character_card.showing_back)
+		if event.is_action_pressed("pause_menu"):
+			character_card.close()
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("card_prev"):
+			character_card.step(-1)
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("card_next"):
+			character_card.step(1)
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("card_flip"):
+			character_card.set_side(not character_card.showing_back)
 			get_viewport().set_input_as_handled()
 		camera_gestures.reset()
 		fp_gestures.reset()
@@ -922,7 +928,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(vote_panel) and vote_panel.visible:
 		fp_gestures.reset()
 		return
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+	if event.is_action_pressed("pause_menu"):
 		if survival_panel.visible:
 			return
 		if menu.visible:
@@ -936,6 +942,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if is_instance_valid(radio_panel) and radio_panel.visible:
 		fp_gestures.reset()
+		return
+	if event.is_action_pressed("toggle_view"):
+		toggle_first_person()
+		get_viewport().set_input_as_handled()
 		return
 	# Native ScreenTouch may reach unhandled input before its emulated mouse
 	# event is consumed by a button. Explicitly exclude visible HUD rectangles.
@@ -973,7 +983,7 @@ func _apply_camera_event(event: InputEvent) -> void:
 		if gesture.has("look"):
 			var delta: Vector2 = gesture["look"]
 			view_yaw -= delta.x
-			view_pitch = clampf(view_pitch - delta.y, -1.05, 1.05)
+			view_pitch = clampf(view_pitch - delta.y, -DesktopControls.PITCH_LIMIT, DesktopControls.PITCH_LIMIT)
 			_update_first_camera()
 		if gesture.has("tap"):
 			_tap_world(gesture["tap"])
@@ -1053,8 +1063,12 @@ func _update_first_camera() -> void:
 
 func _tick_first_person(delta: float) -> void:
 	first_previous_position = actors[0].position
+	var look: Vector2 = DesktopControls.look_delta(delta)
+	if look != Vector2.ZERO:
+		view_yaw -= look.x
+		view_pitch = clampf(view_pitch - look.y, -DesktopControls.PITCH_LIMIT, DesktopControls.PITCH_LIMIT)
 	if active.has(0) and rest_remaining <= 0:
-		var input: Vector2 = fp_gestures.movement
+		var input: Vector2 = DesktopControls.movement(fp_gestures.movement)
 		if input.length_squared() > 0.0:
 			route.clear()
 			route_index = 0
@@ -1078,6 +1092,22 @@ func _tick_first_person(delta: float) -> void:
 	_update_first_camera()
 
 
+func _tick_top_view(delta: float) -> void:
+	# The top-down camera is normally moved by dragging; on desktop the same
+	# gesture geometry is driven by WASD/arrows, the D-pad and the shoulders.
+	if not is_instance_valid(camera):
+		return
+	var center: Vector2 = get_viewport().get_visible_rect().size * 0.5
+	var zoom: float = DesktopControls.zoom_factor(delta)
+	if not is_equal_approx(zoom, 1.0):
+		camera_gestures.transform_view(center, center, zoom)
+	var pan: Vector2 = DesktopControls.pan_pixels(delta)
+	if pan != Vector2.ZERO:
+		# Dragging by ``before -> after`` moves the ground with the pointer, so
+		# the view travels the other way when the pan direction is subtracted.
+		camera_gestures.transform_view(center, center - pan)
+
+
 func _set_route(destination: Vector3) -> void:
 	route = navigation.path_between(actors[0].position, destination)
 	route_index = 0
@@ -1093,6 +1123,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if first_person:
 		_tick_first_person(delta)
+	else:
+		_tick_top_view(delta)
 	tick_round_timer(delta)
 	_tick_radio(delta)
 	if is_instance_valid(speaker_ring) and speaker_ring.visible:
