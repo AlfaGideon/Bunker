@@ -5,7 +5,7 @@ The models under `assets/quaternius/` are authored by **Quaternius** and redistr
 - Exact paths, source URLs and SHA-256 hashes: `assets/manifest.json`.
 - Upstream pack license declarations preserved from mirror: `assets/licenses/QUATERNIUS_SOURCES.md`.
 - CC0 legal text: `assets/licenses/CC0-1.0.txt`.
-- Packs: Ultimate Modular Men/Women, Ultimate Modular Sci-Fi, Ultimate House Interior, Survival Pack.
+- Packs: Ultimate Modular Men/Women, Ultimate Modular Sci-Fi, Ultimate House Interior, Survival Pack, Cyberpunk Pack, Crops Pack, Nature Pack, Modular Dungeon Pack.
 - Files are unchanged GLB copies; scale, placement and animation are applied at runtime.
 - Models contain rigs but no animation clips. Walking, idle and inspection gestures are original procedural skeletal animation in `survivor_visual.gd`, not Quaternius animation clips.
 
@@ -44,6 +44,21 @@ a fallback for the legacy figures, including exterior infected characters.
 Выбранный пользователем AI-логотип сохранён как `assets/branding/logo-choice-next.png`; заставка, прозрачная версия меню и иконка производятся из него скриптом `tools/prepare_selected_branding.py`, без повторной генерации или перерисовки. Рабочий знак предыдущей версии заменён.
 
 Подключены Quaternius Ultimate Nature Pack (`PineTree_1`, `PineTree_3`) и Survival Pack (`Bonfire_Fire`), CC0-1.0. Закреплённые источники и SHA-256 — `assets/manifest.json`; архив таблицы лицензий зеркала — `assets/licenses/QUATERNIUS_PACK_LICENSES.md`. Модели не изменялись; ветер, деформация огня, искры и дым применяются во время исполнения. Это стилизованные 3D-модели, не фотореалистические сканы.
+
+## Расширение библиотеки Quaternius (0.43)
+
+Добавлены 98 моделей из того же зеркала `trebeljahr/quaternius-showcase`, тот же commit `722c39e964360beff2728a8ee4d103e2d11d457c`, CC0-1.0, без изменений файлов:
+
+- **Modular Sci-Fi:** `Props_Pod`, `Props_ContainerFull`, `Props_CrateLong`, `Props_Shelf_Tall`, `Props_Vessel`, `Props_Vessel_Tall`, `Props_Capsule`, `Door_Double`, `Column_2`, `Column_3`, `Details_Output`, `Details_Pipes_Medium`, `Wall_2`, `Wall_5`, `Staircase` — медкапсула, контейнеры, колонны, трубы.
+- **Cyberpunk Pack:** `Computer_Large`, `Computer`, `AC`, `AC_Side`, `Antenna_1`, `Antenna_2`, `Cable_Long`, `Light_Square`, `Pipe_1`, `Pipe_2`, `Lootbox` — терминал, вентиляция, антенны, кабели.
+- **Survival Pack:** `GasCan`, `PropaneTank`, `Battery_Big`, `Battery_Small`, `Tent`, `Backpack`, `WaterBottle_1`, `Pan`, `Pot`, `Torch`, `Compass_Open`, `Trashcan`, `Pistol_1`, `Shotgun_1`, `Axe`, `Shovel`, `Knife`, `Can_Closed`, `Bandages`, `Matchbox`, `WoodLog`, `FlareGun` — склад, лагерь, кухня.
+- **House Interior:** `Kitchen_Oven`, `Kitchen_Sink`, `Kitchen_Cabinet1`, `Kitchen_Cabinet2`, `Table_RoundSmall`, `Chair_2`, `Chair_3`, `Couch_Small1`, `Shelf_Large`, `Light_Ceiling1`, `Houseplant_1`, `Carpet_1`, `Bed_King`, `Bookshelf`, `Fireplace` — кухня, жилой отсек, стулья у стола.
+- **Crops Pack:** `Carrot_1`, `Carrot_2`, `Lettuce_1`, `Lettuce_2`, `Pumpkin_1`, `Pumpkin_2`, `Apple_1`, `Corn_1`, `Mushroom_1`, `Mushroom_2`, `Beet_1`, `Tomato_1`, `Wheat_1`, `Flower_1` — теплица.
+- **Nature Pack:** `BirchTree_Dead_1`, `BirchTree_Dead_2`, `BirchTree_Dead_Snow_1`, `BirchTree_Snow_1`, `PineTree_Snow_1`, `PineTree_Snow_3`, `Rock_1`, `Rock_2`, `Bush_Snow_1`, `Plant_1` — зимняя зона, лагерь.
+- **Modular Dungeon Pack:** `Barrel`, `Torch`, `Candle`, `Bones`, `Chest`, `Potion`, `Stairs` — туннель выхода.
+Все файлы — неизменные копии GLB; масштаб и размещение задаются в `scene_art.gd` через `Art.spawn()`. Единый low-poly стиль Quaternius сохранён во всех помещениях. Точные пути, URL и SHA-256 — `assets/manifest.json`.
+
+Файлы Ultimate Space Pack (`*-transformed.glb`) не подключались: они используют Draco-сжатие (`KHR_draco_mesh_compression`), которое не импортируется в Godot 4.
 
 ## Иконка 0.12
 

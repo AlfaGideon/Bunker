@@ -25,25 +25,55 @@ static func build(room: Node3D) -> void:
    var point: Vector2 = corners[index]
    var at := Vector3(point.x, 0, point.y)
    if kind == "medical":
-    room._box(at + Vector3(0, 0.65, 0), Vector3(0.85, 1.3, 0.8), Color("b4cfd0"))
-    for y in [0.3, 0.65, 1.0]:
-     room._box(at + Vector3(0, y, 0.42), Vector3(0.6, 0.04, 0.04), Color("51777c"))
+    if index == 0:
+     Art.spawn(room, "modular_sci_fi_Props_Pod", at, Vector3(0.9, 1.9, 0.9))
+    elif index == 1:
+     Art.spawn(room, "modular_sci_fi_Props_Vessel_Tall", at, Vector3(0.5, 1.4, 0.5))
+     Art.spawn(room, "modular_dungeon_pack_Potion", at + Vector3(0.3, 0.75, 0), Vector3(0.25, 0.35, 0.25))
+    elif index == 2:
+     Art.spawn(room, "survival_pack_Bandages", at + Vector3(0, 0.35, 0), Vector3(0.4, 0.25, 0.3))
+     Art.spawn(room, "modular_sci_fi_Props_Vessel", at + Vector3(0, 0.75, 0), Vector3(0.35, 0.4, 0.35))
+    else:
+     room._box(at + Vector3(0, 0.65, 0), Vector3(0.85, 1.3, 0.8), Color("b4cfd0"))
+     for y in [0.3, 0.65, 1.0]:
+      room._box(at + Vector3(0, y, 0.42), Vector3(0.6, 0.04, 0.04), Color("51777c"))
     if index == 0:
      Finish.glow(room, at + Vector3(0, 1.55, 0), Vector3(0.55, 0.1, 0.08), Color("dd6b61"))
      Finish.glow(room, at + Vector3(0, 1.55, 0), Vector3(0.1, 0.55, 0.08), Color("dd6b61"))
    elif kind == "kitchen":
-    room._box(at + Vector3(0, 0.45, 0), Vector3(0.95, 0.9, 0.95), Color("95a8a8"))
-    room._box(at + Vector3(0, 0.94, 0), Vector3(1, 0.08, 1), Color("c5cfbd"))
     if index == 0:
      Art.spawn(room, "house_interior_pack_Kitchen_Fridge", at, Vector3(0.8, 1.8, 0.8))
+    elif index == 1:
+     Art.spawn(room, "house_interior_pack_Kitchen_Oven", at, Vector3(0.9, 1.1, 0.9))
+    elif index == 2:
+     Art.spawn(room, "house_interior_pack_Kitchen_Sink", at, Vector3(0.9, 0.9, 0.9))
+     Art.spawn(room, "survival_pack_Pan", at + Vector3(0.25, 0.95, 0), Vector3(0.35, 0.1, 0.35))
+     Art.spawn(room, "survival_pack_Pot", at + Vector3(-0.25, 0.95, 0), Vector3(0.35, 0.25, 0.35))
     else:
-     cylinder(room, at + Vector3(0, 1.05, 0), 0.2, 0.16, Color("5d797f"))
+     Art.spawn(room, "house_interior_pack_Kitchen_Cabinet1", at, Vector3(0.9, 1.2, 0.6))
+     Art.spawn(room, "survival_pack_Can_Closed", at + Vector3(0, 1.25, 0), Vector3(0.3, 0.25, 0.3))
+     Art.spawn(room, "house_interior_pack_Table_RoundSmall", at + Vector3(0, 0, 0.9), Vector3(0.7, 0.7, 0.7))
    elif kind == "supply" or kind == "workshop":
     for y in [0.15, 0.75, 1.35]:
      room._box(at + Vector3(0, y, 0), Vector3(1, 0.08, 0.9), Color("75848a"))
      Art.spawn(room, "modular_sci_fi_Props_Crate", at + Vector3(0, y + 0.05, 0), Vector3(0.65, 0.45, 0.6))
     for x in [-0.44, 0.44]:
      room._box(at + Vector3(x, 0.7, 0), Vector3(0.06, 1.5, 0.85), Color("56636a"))
+    if index == 0:
+     Art.spawn(room, "survival_pack_GasCan", at + Vector3(0.6, 0, 0.4), Vector3(0.4, 0.55, 0.3))
+     Art.spawn(room, "survival_pack_PropaneTank", at + Vector3(0.6, 0, -0.4), Vector3(0.4, 0.7, 0.4))
+    elif index == 1:
+     Art.spawn(room, "survival_pack_Battery_Big", at + Vector3(0, 0.5, 0), Vector3(0.4, 0.35, 0.3))
+     Art.spawn(room, "survival_pack_Battery_Small", at + Vector3(0, 0.9, 0), Vector3(0.3, 0.25, 0.25))
+     Art.spawn(room, "survival_pack_Trashcan", at + Vector3(0.5, 0, 0.5), Vector3(0.5, 0.7, 0.5))
+    elif index == 2:
+     Art.spawn(room, "modular_dungeon_pack_Barrel", at + Vector3(0.3, 0, 0), Vector3(0.55, 0.85, 0.55))
+     Art.spawn(room, "survival_pack_Shovel", at + Vector3(-0.3, 0, 0.3), Vector3(0.4, 0.9, 0.2))
+     Art.spawn(room, "survival_pack_Knife", at + Vector3(0, 0.5, 0.3), Vector3(0.3, 0.1, 0.15))
+    else:
+     Art.spawn(room, "modular_sci_fi_Props_Shelf_Tall", at, Vector3(0.8, 1.7, 0.6))
+     Art.spawn(room, "survival_pack_WaterBottle_1", at + Vector3(0, 1.75, 0), Vector3(0.18, 0.3, 0.18))
+     Art.spawn(room, "cyberpunk_pack_Lootbox", at + Vector3(0, 0.45, 0), Vector3(0.5, 0.4, 0.5))
    elif kind == "gym":
     room._box(at + Vector3(0, 0.06, 0), Vector3(0.95, 0.12, 0.95), Color("426b79"))
     if index % 2 == 0:
@@ -55,9 +85,18 @@ static func build(room: Node3D) -> void:
       var bar := cylinder(room, at + Vector3(0, y, 0), 0.06, 0.8, Color("243942"))
       bar.rotation.z = PI / 2
    else:
+    var crops := ["crops_pack_Carrot_1", "crops_pack_Lettuce_1", "crops_pack_Pumpkin_1", "crops_pack_Apple_1"]
+    Art.spawn(room, crops[index % crops.size()], at + Vector3(0, 0.62, 0), Vector3(0.5, 0.45, 0.5))
     room._box(at + Vector3(0, 0.3, 0), Vector3(0.95, 0.6, 0.95), Color("626d4d"))
     for x in [-0.25, 0.25]:
      cylinder(room, at + Vector3(x, 0.9, 0), 0.13, 0.7, Color("64a45a"))
+    if index == 1:
+     Art.spawn(room, "crops_pack_Tomato_1", at + Vector3(0.4, 0.62, 0.3), Vector3(0.4, 0.4, 0.4))
+     Art.spawn(room, "crops_pack_Wheat_1", at + Vector3(-0.4, 0.62, -0.3), Vector3(0.4, 0.4, 0.4))
+    elif index == 3:
+     Art.spawn(room, "crops_pack_Mushroom_1", at + Vector3(0.3, 0.62, 0.2), Vector3(0.4, 0.4, 0.4))
+     Art.spawn(room, "crops_pack_Flower_1", at + Vector3(-0.3, 0.62, -0.2), Vector3(0.35, 0.35, 0.35))
+     Art.spawn(room, "house_interior_pack_Houseplant_1", at + Vector3(0, 0, 0.7), Vector3(0.45, 0.6, 0.45))
  var exam: Vector3 = plan["items"]["medical"]["at"]
  room._box(exam - Vector3(0, 0.1, 0), Vector3(1.9, 0.15, 0.85), Color("b9d9d7"))
  room._box(exam - Vector3(0.65, -0.05, 0), Vector3(0.5, 0.15, 0.75), Color("d2e2dc"))
@@ -105,13 +144,33 @@ static func build(room: Node3D) -> void:
     weight.rotation.z = PI / 2
   elif kind == "workshop":
    Art.spawn(room, "modular_sci_fi_Props_Computer", at - Vector3(0, 0.8, 0), Vector3(1.1, 1.1, 0.6))
+   Art.spawn(room, "cyberpunk_pack_Computer", at + Vector3(0.8, 0, 0.4), Vector3(0.7, 0.9, 0.6))
+   Art.spawn(room, "survival_pack_Battery_Big", at + Vector3(-0.8, 0, 0.3), Vector3(0.4, 0.35, 0.3))
+   Art.spawn(room, "survival_pack_GasCan", at + Vector3(-0.8, 0, -0.4), Vector3(0.4, 0.55, 0.3))
+   Art.spawn(room, "modular_sci_fi_Props_Vessel_Tall", at + Vector3(0.8, 0, -0.5), Vector3(0.5, 1.4, 0.5))
   else:
    room._box(at - Vector3(0, 0.5, 0), Vector3(1.2, 0.4, 0.65), Color("56685a"))
    for i in 5:
     cylinder(room, at + Vector3(float(i) * 0.19 - 0.4, 0, 0), 0.07, 0.55, Color("719862"))
+   var greenhouse_crops := ["crops_pack_Carrot_2", "crops_pack_Lettuce_2", "crops_pack_Pumpkin_2", "crops_pack_Mushroom_2", "crops_pack_Beet_1"]
+   for i in 5:
+    Art.spawn(room, greenhouse_crops[i], at + Vector3(float(i) * 0.19 - 0.4, 0.15, 0), Vector3(0.3, 0.35, 0.3))
+   Art.spawn(room, "nature_pack_Plant_1", at + Vector3(0.6, 0, 0.6), Vector3(0.4, 0.5, 0.4))
   room._world_label(plan["items"][kind]["title"], at + Vector3(0, 0.8, 0), 18)
  for x in [3.8, 5.5, 7.5]:
   room._box(Vector3(x, -0.31, 6.7), Vector3(0.35, 0.5, 0.5), Color("4b575c"))
+ Art.spawn(room, "modular_dungeon_pack_Barrel", Vector3(4.6, 0, 6.7), Vector3(0.55, 0.85, 0.55))
+ Art.spawn(room, "modular_dungeon_pack_Barrel", Vector3(7.2, 0, 6.7), Vector3(0.55, 0.85, 0.55))
+ Art.spawn(room, "modular_dungeon_pack_Torch", Vector3(5.4, 0, 5.9), Vector3(0.3, 0.9, 0.3))
+ Art.spawn(room, "modular_dungeon_pack_Candle", Vector3(6.8, 0, 7.2), Vector3(0.2, 0.35, 0.2))
+ Art.spawn(room, "modular_dungeon_pack_Bones", Vector3(5.8, 0, 6.7), Vector3(0.6, 0.3, 0.4))
+ Art.spawn(room, "modular_dungeon_pack_Chest", Vector3(8.2, 0, 6.7), Vector3(0.7, 0.5, 0.5))
+ Art.spawn(room, "modular_dungeon_pack_Stairs", Vector3(3.8, 0, 5.2), Vector3(1.2, 0.5, 0.8))
+ Art.spawn(room, "cyberpunk_pack_Cable_Long", Vector3(6.0, 2.6, 6.7), Vector3(2.5, 0.15, 0.15))
+ Art.spawn(room, "cyberpunk_pack_Pipe_1", Vector3(5.0, 2.55, 6.7), Vector3(0.8, 0.2, 0.2))
+ Art.spawn(room, "cyberpunk_pack_Pipe_2", Vector3(7.0, 2.55, 6.7), Vector3(0.8, 0.2, 0.2))
+ Art.spawn(room, "modular_sci_fi_Details_Pipes_Medium", Vector3(6.0, 2.5, 6.7), Vector3(2.0, 0.25, 0.25))
+ Art.spawn(room, "modular_sci_fi_Details_Output", Vector3(3.8, 1.4, 5.0), Vector3(0.4, 0.4, 0.15))
  # A real cutaway dog-leg corridor aligned to the departure route.
  for part in [{"at": Vector3(3.8, -0.09, 6), "size": Vector3(1.5, 0.18, 2.4)}, {"at": Vector3(6, -0.09, 6.7), "size": Vector3(5.9, 0.18, 1.5)}]:
   var floor: MeshInstance3D = room._box(part["at"], part["size"], Color("596c76"))

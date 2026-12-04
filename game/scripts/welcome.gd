@@ -133,6 +133,10 @@ func build_camp() -> void:
  box(Vector3(4, 1.75, -2.04), Vector3(3.55, 0.25, 0.3), Color("72817f"))
  box(Vector3(4, 0.08, -1.75), Vector3(2.0, 0.16, 0.65), Color("667274"))
  Art.spawn(self, "modular_sci_fi_Door_Single", Vector3(4, 0, -1.98), Vector3(1.4, 1.8, 0.20))
+ Art.spawn(self, "cyberpunk_pack_Antenna_2", Vector3(6.2, 0, -2.6), Vector3(0.4, 2.0, 0.4))
+ Art.spawn(self, "cyberpunk_pack_Light_Square", Vector3(2.2, 1.9, -1.9), Vector3(0.4, 0.4, 0.1))
+ Art.spawn(self, "cyberpunk_pack_Lootbox", Vector3(5.6, 0, -1.6), Vector3(0.6, 0.5, 0.6))
+ Art.spawn(self, "survival_pack_FlareGun", Vector3(4, 0.9, -1.7), Vector3(0.3, 0.15, 0.15))
  for child in get_children().slice(entrance_start):
   entrance_nodes.append(child)
  # Authored CC0 grass remains visible in both welcome and the journey.
