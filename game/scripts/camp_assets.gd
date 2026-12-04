@@ -77,8 +77,8 @@ func _ready() -> void:
  # Camp shelter and supplies in the same Quaternius low-poly style.
  Art.spawn(self, "survival_pack_Tent", Vector3(-3.2, 0, 2.2), Vector3(2.2, 1.5, 2.0))
  Art.spawn(self, "survival_pack_Tent", Vector3(3.4, 0, 2.6), Vector3(2.0, 1.4, 1.8))
- Art.spawn(self, "ultimate_space_pack_GeodesicDome-transformed", Vector3(-4.5, 0, -1.5), Vector3(2.4, 1.6, 2.4))
- Art.spawn(self, "ultimate_space_pack_House_Single-transformed", Vector3(5.2, 0, -2.0), Vector3(2.0, 1.5, 1.8))
+ Art.spawn(self, "modular_sci_fi_Props_Pod", Vector3(-4.5, 0, -1.5), Vector3(1.6, 2.2, 1.6))
+ Art.spawn(self, "survival_pack_Tent", Vector3(5.2, 0, -2.0), Vector3(2.0, 1.4, 1.8))
  Art.spawn(self, "survival_pack_Backpack", Vector3(1.2, 0, 1.6), Vector3(0.6, 0.7, 0.4))
  Art.spawn(self, "survival_pack_WoodLog", Vector3(0.7, 0.08, 1.4), Vector3(0.7, 0.25, 0.3))
  Art.spawn(self, "survival_pack_Matchbox", Vector3(-0.6, 0.05, 1.3), Vector3(0.3, 0.15, 0.2))
@@ -96,7 +96,7 @@ func _ready() -> void:
  Art.spawn(self, "nature_pack_Bush_Snow_1", Vector3(-5.5, 0, 3.5), Vector3(0.9, 0.6, 0.9), true)
  Art.spawn(self, "nature_pack_Bush_Snow_1", Vector3(5.8, 0, 3.8), Vector3(0.8, 0.55, 0.8), true)
  Art.spawn(self, "nature_pack_Plant_1", Vector3(1.8, 0, -2.5), Vector3(0.5, 0.5, 0.5), true)
- Art.spawn(self, "ultimate_space_pack_Plant_1-transformed", Vector3(-1.8, 0, -2.8), Vector3(0.45, 0.45, 0.45), true)
+ Art.spawn(self, "nature_pack_Plant_1", Vector3(-1.8, 0, -2.8), Vector3(0.45, 0.45, 0.45), true)
 
 func particles(amount: int, lifetime: float, color: Color, radius: float, is_smoke: bool) -> CPUParticles3D:
  var effect := CPUParticles3D.new()

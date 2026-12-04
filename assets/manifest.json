@@ -908,33 +908,5 @@
     "author": "Quaternius",
     "license": "CC0-1.0",
     "sha256": "4a4d0cb66693577f5ac5226316eea0c416a48ec37b16bfa3bd915871aab0a430"
-  },
-  {
-    "file": "assets/quaternius/ultimate_space_pack_GeodesicDome-transformed.glb",
-    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/GeodesicDome-transformed.glb",
-    "author": "Quaternius",
-    "license": "CC0-1.0",
-    "sha256": "825626d8070b81f3a68a6f793f620619ce21f0346cbc766cdf1e9d6aba78d3a6"
-  },
-  {
-    "file": "assets/quaternius/ultimate_space_pack_House_Single-transformed.glb",
-    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/House_Single-transformed.glb",
-    "author": "Quaternius",
-    "license": "CC0-1.0",
-    "sha256": "2d99a854754202301a7d9feabb271b301c60b16748df47e6c387a055fc845e0d"
-  },
-  {
-    "file": "assets/quaternius/ultimate_space_pack_Plant_1-transformed.glb",
-    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/Plant_1-transformed.glb",
-    "author": "Quaternius",
-    "license": "CC0-1.0",
-    "sha256": "c6b5284fbd508ad6bc17a168b4a4766a4a5406f7476a294df3f1f82c18974af9"
-  },
-  {
-    "file": "assets/quaternius/ultimate_space_pack_Pickup_KeyCard-transformed.glb",
-    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/Pickup_KeyCard-transformed.glb",
-    "author": "Quaternius",
-    "license": "CC0-1.0",
-    "sha256": "69e9349c403b5c00e3474eda189e8074ad4a5bc0ab4b0caa1c1c43a7e016ea15"
   }
 ]

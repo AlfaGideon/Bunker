@@ -5,7 +5,7 @@ The models under `assets/quaternius/` are authored by **Quaternius** and redistr
 - Exact paths, source URLs and SHA-256 hashes: `assets/manifest.json`.
 - Upstream pack license declarations preserved from mirror: `assets/licenses/QUATERNIUS_SOURCES.md`.
 - CC0 legal text: `assets/licenses/CC0-1.0.txt`.
-- Packs: Ultimate Modular Men/Women, Ultimate Modular Sci-Fi, Ultimate House Interior, Survival Pack, Cyberpunk Pack, Crops Pack, Nature Pack, Modular Dungeon Pack, Ultimate Space Pack.
+- Packs: Ultimate Modular Men/Women, Ultimate Modular Sci-Fi, Ultimate House Interior, Survival Pack, Cyberpunk Pack, Crops Pack, Nature Pack, Modular Dungeon Pack.
 - Files are unchanged GLB copies; scale, placement and animation are applied at runtime.
 - Models contain rigs but no animation clips. Walking, idle and inspection gestures are original procedural skeletal animation in `survivor_visual.gd`, not Quaternius animation clips.
 
@@ -56,9 +56,9 @@ a fallback for the legacy figures, including exterior infected characters.
 - **Crops Pack:** `Carrot_1`, `Carrot_2`, `Lettuce_1`, `Lettuce_2`, `Pumpkin_1`, `Pumpkin_2`, `Apple_1`, `Corn_1`, `Mushroom_1`, `Mushroom_2`, `Beet_1`, `Tomato_1`, `Wheat_1`, `Flower_1` — теплица.
 - **Nature Pack:** `BirchTree_Dead_1`, `BirchTree_Dead_2`, `BirchTree_Dead_Snow_1`, `BirchTree_Snow_1`, `PineTree_Snow_1`, `PineTree_Snow_3`, `Rock_1`, `Rock_2`, `Bush_Snow_1`, `Plant_1` — зимняя зона, лагерь.
 - **Modular Dungeon Pack:** `Barrel`, `Torch`, `Candle`, `Bones`, `Chest`, `Potion`, `Stairs` — туннель выхода.
-- **Ultimate Space Pack:** `GeodesicDome-transformed`, `House_Single-transformed`, `Plant_1-transformed`, `Pickup_KeyCard-transformed` — купол и домик в лагере.
-
 Все файлы — неизменные копии GLB; масштаб и размещение задаются в `scene_art.gd` через `Art.spawn()`. Единый low-poly стиль Quaternius сохранён во всех помещениях. Точные пути, URL и SHA-256 — `assets/manifest.json`.
+
+Файлы Ultimate Space Pack (`*-transformed.glb`) не подключались: они используют Draco-сжатие (`KHR_draco_mesh_compression`), которое не импортируется в Godot 4.
 
 ## Иконка 0.12
 

@@ -155,7 +155,7 @@ static func build(room: Node3D) -> void:
    var greenhouse_crops := ["crops_pack_Carrot_2", "crops_pack_Lettuce_2", "crops_pack_Pumpkin_2", "crops_pack_Mushroom_2", "crops_pack_Beet_1"]
    for i in 5:
     Art.spawn(room, greenhouse_crops[i], at + Vector3(float(i) * 0.19 - 0.4, 0.15, 0), Vector3(0.3, 0.35, 0.3))
-   Art.spawn(room, "ultimate_space_pack_Plant_1-transformed", at + Vector3(0.6, 0, 0.6), Vector3(0.4, 0.5, 0.4))
+   Art.spawn(room, "nature_pack_Plant_1", at + Vector3(0.6, 0, 0.6), Vector3(0.4, 0.5, 0.4))
   room._world_label(plan["items"][kind]["title"], at + Vector3(0, 0.8, 0), 18)
  for x in [3.8, 5.5, 7.5]:
   room._box(Vector3(x, -0.31, 6.7), Vector3(0.35, 0.5, 0.5), Color("4b575c"))
