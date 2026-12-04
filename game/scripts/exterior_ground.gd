@@ -72,6 +72,21 @@ static func build(room: Node3D) -> void:
  grass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
  blades.material_override = grass_mat
  room.add_child(blades)
+ # Scattered CC0 rocks, snow bushes and plants in the same low-poly style.
+ var Art = preload("res://game/scripts/scene_art.gd")
+ for i in 10:
+  var at := Vector3(rng.randf_range(-18, 18), -0.3, rng.randf_range(-15, 16))
+  if covered(room.layout, Vector2(at.x, at.z)):
+   continue
+  var kind := i % 3
+  if kind == 0:
+   Art.spawn(room, "nature_pack_Rock_1", at, Vector3(0.7, 0.5, 0.7), true)
+  elif kind == 1:
+   Art.spawn(room, "nature_pack_Rock_2", at, Vector3(0.6, 0.45, 0.6), true)
+  elif snow:
+   Art.spawn(room, "nature_pack_Bush_Snow_1", at, Vector3(0.8, 0.55, 0.8), true)
+  else:
+   Art.spawn(room, "nature_pack_Plant_1", at, Vector3(0.5, 0.5, 0.5), true)
 
 static func covered(plan: Dictionary, point: Vector2) -> bool:
  for footprint in plan["floors"]:

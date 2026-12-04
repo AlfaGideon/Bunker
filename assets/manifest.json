@@ -250,5 +250,691 @@
     "author": "Kay Lousberg / KayKit, adapted",
     "license": "CC0-1.0",
     "sha256": "afab19b5ccd5b41506b15f6cf89d0272b14863d332938fd6627b0d8814ba57fd"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_Pod.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_Pod.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "004a55d8ebdd1f1f3639d82930045a5507f6903f536fa3ea0e179adfed1bbf97"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_ContainerFull.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_ContainerFull.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "fe13bb9f0b524c354a5dd11a5ddaa4724e98e1a7cccb34b8e0c477d9ba35c301"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_CrateLong.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_CrateLong.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9edb4c9c92c7ad4726da3be286007e130451d700e2b63f9120d6622f0de41ffe"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_Shelf_Tall.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_Shelf_Tall.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "cb5b66032efa546ecf67ab5ae0ca1f816d4c7902787c0511ab034ebddfdf573b"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_Vessel.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_Vessel.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "341ae9a1b7a87fabcb3114c208a4e0aa42f892c1a6ef8aebaa8abc9c4dae7498"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_Vessel_Tall.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_Vessel_Tall.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "3ecf1e1dcd4f5dd15d00f4913a74e5fe457ee4ec474771538ea22b1edc547755"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Props_Capsule.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Props_Capsule.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "720704c4be88ea443c540bc18053e554795aab040fd3376ea52cbed83dc6ca54"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Door_Double.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Door_Double.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "23ffe657c51f3aaef8ce1cdab73b7e96e1d63734d400346c8e5ce3a2b6c16bc4"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Column_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Column_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "cd3ba7c0a44726aeef80c6bb41e6c7fd028bd845068dd3d62d81e608d051f14c"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Column_3.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Column_3.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8512b847a3efbd59b9e0064d23d439745645c072048c50a0d3be6752440045c6"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Details_Output.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Details_Output.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "95e43f29e365f65f25feaf2eb96ccedf47e7c49daf3a793e5fe3e2d6ebb37881"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Details_Pipes_Medium.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Details_Pipes_Medium.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "4e41773aadde6d62a55773fc218c1aac421b81cec4164bf8472a9a96946deb90"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Wall_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Wall_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "1ada1b7edab33b6dca0635fec1c4e877191b0c83ad6f4cefb67a1f514d2759fb"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Wall_5.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Wall_5.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "67bba6b169ff5589da6cbd8e7c4639eb87117f2c26bea90f734ebcbbbe01b305"
+  },
+  {
+    "file": "assets/quaternius/modular_sci_fi_Staircase.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_sci_fi/Staircase.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "660101cd3cecea0025d06b9b765edc40ae717cce7eefb38ec6fcc0c5b566b906"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Computer_Large.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Computer_Large.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f756f7a40d0767fc6ba64ec499e282b899ce0300213df30c75962f96eaefe5b0"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Computer.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Computer.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f1bbaf7d599119f401af8fdf96efd3506096cc9d087081825bcaa642a2b8acfa"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_AC.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/AC.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "2f5f6b5f4c1a048ab10c7c023c3a1202b3ef00907931de9e16fdb7ade6b7aba8"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_AC_Side.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/AC_Side.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "c5b39a05bf2da33a79f2da1909e3163eca3e84f64184d870237b445398a1c9df"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Antenna_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Antenna_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "87e3ae767a9115d0304b6d6e45b1307c9c17f7d0db0d3dbbdc0e4b889cd9ebff"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Antenna_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Antenna_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8229cfaaa2475fdd429c87f861bd094249747f92a0d17e9f8eac97ace47c659d"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Cable_Long.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Cable_Long.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "b0744ac4e2ddf86ef21e4621452cea44315d23f366928de2bba9455913013513"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Light_Square.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Light_Square.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "da9bda0c916a047f462e0c2017d6e71ac1ff101e5ed22c600fa07b849093834b"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Pipe_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Pipe_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "ee3099ea8f908f3d5e32e4975f8d2a663612da638afe37fb5238d4fd17b75865"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Pipe_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Pipe_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9c389f7cd7df5b5e44f58086fc329440c384f940b281eb1409e060ea4e2459b5"
+  },
+  {
+    "file": "assets/quaternius/cyberpunk_pack_Lootbox.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/cyberpunk_pack/Lootbox.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "89f506be7730cbc1e188aaf8fb2ddbbd4fb5ec3997423a14747c15197d388ad9"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_GasCan.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/GasCan.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "cb193ac5fe3c8154f291fba8a7b5d02d995956d163cd1db7a03a2da5125d1108"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_PropaneTank.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/PropaneTank.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d38fa01373ffb00c255a877bc59686bbf7ab89ba63752a556c6e440483381bea"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Battery_Big.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Battery_Big.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f5d0d274f6fc00cb183ac60a73ff89aa56c360f06e5a9b3d2591b6d35ce01039"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Battery_Small.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Battery_Small.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "3b6abff3aefbaed8fb10d5b85b88266624106f3ab8f249523b0cc472bf47d8ea"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Tent.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Tent.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "2f3519156ebbd28ab47a3d8600cecfcbbea63cc25eba044effa154b280d87d48"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Backpack.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Backpack.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "315a559dc389f0a3a98395222d56c2db45b4bd505c93db282c7e34011f6e5c0f"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_WaterBottle_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/WaterBottle_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "bff3d4a192a1f95ab57041483588b5ef085cd664c6ca94c6e8469b9ccb91e691"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Pan.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Pan.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9dd43116c063db40bdf367935b9a47e0ae464f5ebdca7a83b8035bb597f9d94a"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Pot.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Pot.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9f061a0d008a27b5d77ad7ae25141052324ed3d7214dfd848c98670187a037a9"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Torch.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Torch.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "62c1f1e63e889716480ac5484e342e82650461aab9a0158b65e2c3516a522d3c"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Compass_Open.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Compass_Open.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "02b285836b276a907019df65f51674c3975364316b58fe859863921838867c7d"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Trashcan.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Trashcan.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "648e7e8ed89e871982ba31dc57104ef6d9f2141b44604447bdb5b02391891f53"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Pistol_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Pistol_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "267c2dc0652798aeac335e89c739111ace0ba1090a361c1de16d7bf09ab1b472"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Shotgun_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Shotgun_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f10b4e29e8d011c3c8b193c9354c1034121ab5606b1118feff7f2b9cd95f19b2"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Axe.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Axe.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0dd80ed77a80d71bf3210410f1bfd7f1d0f1ac14feb4974cc4b4e540cbea57bb"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Shovel.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Shovel.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "768f33c6bcd41e65208c7f0513d2a7010313fa44a932b4f5327a5bc66d22149b"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Knife.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Knife.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0b211bc51a86df64193d738b1ac13ad8f1bda3d03e2009fbf9c60203af247425"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Can_Closed.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Can_Closed.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "66ea638e8c12f1c9efca4f6081ff864e689c5499ae654ecc86c7940256ea21ee"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Bandages.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Bandages.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "dd56a70b47a9ebf2107ec91e9d7523fafff35423abfe789fe8f70ac6ceb3d365"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_Matchbox.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/Matchbox.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "73b12749bf739353c64447b3560a3a6b8e5b87386c54122b0668d91b5d5bf42d"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_WoodLog.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/WoodLog.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "7c3489a6d7f39025dc86278f17ba005a62466061067a385fec88a61f79d03844"
+  },
+  {
+    "file": "assets/quaternius/survival_pack_FlareGun.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/survival_pack/FlareGun.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0ceb763bef74624c710a278c3415f00469af9cbfb954781787b42615138872ec"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Kitchen_Oven.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Kitchen_Oven.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9a3796f645db6ed6ec77b0fa645eda47f835aba0396779b5ac74b87318e33b15"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Kitchen_Sink.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Kitchen_Sink.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "7111ce2dba2eb97d1fdd1c815b970d427b259bd41c73072bb9a2a73707adf8d3"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Kitchen_Cabinet1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Kitchen_Cabinet1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "2853039001b665130f0ef6354152ecbf171d8500f352cb1c26f9b1640be10c0d"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Kitchen_Cabinet2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Kitchen_Cabinet2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "944bcbacec30714703d52c207ab429c264026bb79086dd48c0fbeee397d77f8a"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Table_RoundSmall.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Table_RoundSmall.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "74de03a377f41939609a71c186db36742776ea99558d25f579fcc6cfe5bfc629"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Chair_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Chair_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "375d1668e4e470df8a82170b38b19abe65e7dd7e4c498ebe680ec6e58fcfcfa9"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Chair_3.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Chair_3.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "c1a38c1e021a71caa824adf3420de21aef5d7d3baf8dfb15c72db36016a42f1f"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Couch_Small1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Couch_Small1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "93fab23f296820a653b5d091b3f9716bf1f3d01cbcdaf01b6d66396842f97401"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Shelf_Large.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Shelf_Large.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9bf0585a55c907a2449d0d068abb801ee250ae625618f2b0da563432c2ad5145"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Light_Ceiling1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Light_Ceiling1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "6beb5d0886af85f41bb375176879b97f4b1032e2049fe3cabec319b105c0fb38"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Houseplant_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Houseplant_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "a2688ac584953f812d2de9b17cd39ac50010df6b9620a1aa4159ec393102b4e3"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Carpet_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Carpet_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "cda873c6fd6769727687002e8f04c449d3002671a4d4587fd3f842e3f47b4ae6"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Bed_King.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Bed_King.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "5ccbdf0b5aedd744bc28d2cce025052e029533bae4f486c7cc049cc308c81990"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Bookshelf.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Bookshelf.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "028317c5173f7e02106fa1c194fe78c3a054a2d9a9ec7a5ad3abb4e7bc8eeb9d"
+  },
+  {
+    "file": "assets/quaternius/house_interior_pack_Fireplace.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/house_interior_pack/Fireplace.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "b9c8d82cf1a64ca15cc5a28bb64e7a4b379fc89a02de523f3b45674183176477"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Carrot_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Carrot_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "6967e32243e5dc820c17ac64bcdd2e880724f7daf7582bd22afe3e016fe045ae"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Carrot_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Carrot_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "bfea2e1cda00fdfc42c6a333acb020f722346ca181688ee387861e9d0c59965d"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Lettuce_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Lettuce_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "4824db356663f415cf1c09067ca56985fe049338d966825a055968722302c07f"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Lettuce_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Lettuce_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "62ab2e3ba5acdc130a3db76dfd459dabec52e5200af036430b57aac5a524bf85"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Pumpkin_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Pumpkin_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "a2b5ff29fc1b7c87300c45ce2808d29d16a6e58a3f28c81b2674064dad1e0893"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Pumpkin_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Pumpkin_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "5369c13f2a61664faf53879a74dee3ce8343f5fc1b100d3420d7130b5cd2dfad"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Apple_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Apple_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9d83bea4621f31e166b59e3130c52aa0f145f43cb286a851f6531c6f34aed0de"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Corn_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Corn_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "eb5291ac269ced3247831133b3a74d7e15e6e376fde84889d3743eeb5b19f45f"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Mushroom_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Mushroom_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "75ee228486d241038c52f5b7762713867c57432579ae4d0291ab9f410a22d740"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Mushroom_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Mushroom_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "9769fe084cc66b02dabecfb5c6e9dba694e536ac0cd0d87fb1fa63aa854f7145"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Beet_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Beet_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "051b3ddea62c39f3185e9f476269e9aceb4c763b1d1ba8b434db58cb0e0b360e"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Tomato_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Tomato_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "966e4504dc0d02be12143322a7bf1d6fd7609f1578e213a7ec990b7044371aec"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Wheat_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Wheat_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "5ad83a976c46d9dae887474343b0a7f39e215182ac25bd1f379e162278d92362"
+  },
+  {
+    "file": "assets/quaternius/crops_pack_Flower_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/crops_pack/Flower_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0992f90e34f84428928cf59991982dc5f3130d7612a9b8bc1c7797fc46a716f9"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_BirchTree_Dead_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/BirchTree_Dead_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d293f2faf965de314f27f71aa883eabeb863c371d049384367030db3249d2705"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_BirchTree_Dead_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/BirchTree_Dead_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "2ba2fd4c29f8ecade3e3fc061bfa62d308a5282b1a6d0d8d0e7b3d4196422e89"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_BirchTree_Dead_Snow_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/BirchTree_Dead_Snow_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "918a071e969b15eae9dccc9f429618ad40c7d4fe021f6078f20e06a8a089bf71"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_BirchTree_Snow_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/BirchTree_Snow_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "170507809ffbe93d0a0f3b9f8189edb76486efbd41c045ffa9db7ba53d8bf2ad"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_PineTree_Snow_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/PineTree_Snow_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0fbce88793740566afce10e9333863689ebaec50c8f604bdd6b9fa5ec019bcc9"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_PineTree_Snow_3.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/PineTree_Snow_3.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "575b3d2cee0ef8c04eccad761e0a9f1ae7aa9a36d9a4faee19484036f3a8c3ab"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_Rock_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/Rock_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8ad6399cfa9ec7c1d73779fe16b11821cf574f47baeec11f7d7e33bc72e40e97"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_Rock_2.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/Rock_2.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d802dcfaf6eb5c267157baec1e724371c092aebe160e216be9466d2074518384"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_Bush_Snow_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/Bush_Snow_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "cfe45c0f2ab7df9d1b0c9114bc7e83b7dba64b9877db886bbfef8b2f44cdee84"
+  },
+  {
+    "file": "assets/quaternius/nature_pack_Plant_1.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/nature_pack/Plant_1.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "388328b6215de26e9f0b1fa3642e443ce9c53a2de544b790ea6cebc4506eb976"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Barrel.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Barrel.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "33533ea59f230f1d10feeb60ad8bc735dc9dd44d73bbe595cbffe7e5a408274f"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Torch.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Torch.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "af9c7da16fd38f5744f90018507f94cf3007720fb648c63507be45d7c22a4acc"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Candle.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Candle.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8c453a1969c4ddb67339a6f7a127c26ffc8360074f28de25e6d32d99f79569db"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Bones.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Bones.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "27d666637e1e73d0be53c1a1d13df4d4cc52a1ed86b07a2b010561999e7f069f"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Chest.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Chest.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "03003be754d2af8d89812aa63abf45888bb88964fdd6058427cafdd744e5bbd1"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Potion.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Potion.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "472ab5eca5adf273a627fbcb0ff07322f35601a9cf452a1804ddb14c3b6be553"
+  },
+  {
+    "file": "assets/quaternius/modular_dungeon_pack_Stairs.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/modular_dungeon_pack/Stairs.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "4a4d0cb66693577f5ac5226316eea0c416a48ec37b16bfa3bd915871aab0a430"
+  },
+  {
+    "file": "assets/quaternius/ultimate_space_pack_GeodesicDome-transformed.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/GeodesicDome-transformed.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "825626d8070b81f3a68a6f793f620619ce21f0346cbc766cdf1e9d6aba78d3a6"
+  },
+  {
+    "file": "assets/quaternius/ultimate_space_pack_House_Single-transformed.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/House_Single-transformed.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "2d99a854754202301a7d9feabb271b301c60b16748df47e6c387a055fc845e0d"
+  },
+  {
+    "file": "assets/quaternius/ultimate_space_pack_Plant_1-transformed.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/Plant_1-transformed.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "c6b5284fbd508ad6bc17a168b4a4766a4a5406f7476a294df3f1f82c18974af9"
+  },
+  {
+    "file": "assets/quaternius/ultimate_space_pack_Pickup_KeyCard-transformed.glb",
+    "source": "https://github.com/trebeljahr/quaternius-showcase/blob/722c39e964360beff2728a8ee4d103e2d11d457c/public/glb/ultimate_space_pack/Pickup_KeyCard-transformed.glb",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "69e9349c403b5c00e3474eda189e8074ad4a5bc0ab4b0caa1c1c43a7e016ea15"
   }
 ]
